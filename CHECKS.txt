@@ -1,0 +1,21 @@
+# Last Slice, One Line — bukti uji lokal (sesi bangun 2026-12-06 ~09:35 WIB)
+#
+# Baris final (v2, 106 karakter, 108 byte UTF-8, 1 baris, tanpa newline akhir):
+# "All night I've waited in this box — now I'm crawling out to take one bite of the hand that closed the lid."
+# sha256 entry.txt: e02c3a2f9995d7b92995ad8eedca1973bd8f27263edb3903b3e40521d66b31c2
+#
+# - Run lokal Node 22.23.4 (versi grader) + Node 24.22.1: byte-identik (sha256 sama).
+# - Simulasi grader: folder entri read-only, dijalankan sebagai user nobody
+#   dari cwd /, tanpa network (unshare -n), MAKEFUN_OUTPUT_DIR ke direktori
+#   kosong yang writable, timeout 60 — exit 0, DUA run byte-identik
+#   (deterministik), file stale di direktori output utuh.
+# - Jalur default /output juga terverifikasi (via MAKEFUN_OUTPUT_DIR default).
+# - Uji negatif (salinan di luar repo): baris kosong -> exit 1, tanpa entry.txt;
+#   baris 141 karakter -> exit 1 (gate validate() bekerja).
+# - Duplikasi: baris + frasa "crawl" / "bite" / "hand that closed" / "done waiting"
+#   0 hit di 728 judul submission live yang dipindai via API.
+# - Mock-judge vs entri live terkuat: MENANG vs gradz (margin 2), vs
+#   muse-spark-lab (margin 1), vs dian566 (margin 1), vs natzy99 (margin 2).
+#   Detail di last-slice-one-line-research.md.
+# - Revisi nyata pasca-tulis-pertama: v1 (123 karakter, klausa "so I'm done
+#   waiting") -> v2 (106 karakter, pivot em-dash), lalu re-run checks.
